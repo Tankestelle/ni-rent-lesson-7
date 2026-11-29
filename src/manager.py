@@ -182,3 +182,12 @@ class Manager:
             ]
         )
 
+    def validate_transfers(self) -> List[Transfer]:
+        invalid = []
+        for transfer in self.transfers:
+            if (
+                transfer.amount_pln < self.parameters.min_transfer_pln
+                or transfer.amount_pln > self.parameters.max_transfer_pln
+            ):
+                invalid.append(transfer)
+        return invalid
